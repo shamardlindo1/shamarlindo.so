@@ -118,6 +118,8 @@
 
 <h4>What I took from it</h4>
 <p>DFM has to be checked against physics, not just geometry: a part can look uniform at a glance while local wall thickness pinches down at a boss or rib junction in a way only a mold-flow simulation catches. It also showed the limits of parameter-level fixes: when a local fillet and a global thickness change both fail at the same spots, that's a signal the geometry itself needs to be redesigned, not just re-dimensioned.</p>
+
+<p>I followed this up by building a <a href="https://github.com/shamardlindo1/mold-flow-analyzer" target="_blank" rel="noopener">Mold Flow Simulation Analyzer</a> in Python: it reads the real Fill, Pack, and Warp stage results from this study and visualizes the key process and quality metrics (warp deformation, shear stress/temperature, part mass, clamping force), checking them against material and process engineering limits.</p>
 </article>
 
 <!-- ===================== RADAR ===================== -->
