@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mold Flow Simulation Analyzer | Shamar Lindo</title>
+<meta name="description" content="A Python tool that reads real SOLIDWORKS Plastics mold flow simulation results and visualizes Fill, Pack, and Warp stage data.">
+<meta property="og:title" content="Mold Flow Simulation Analyzer | Shamar Lindo">
+<meta property="og:description" content="A Python tool that reads real SOLIDWORKS Plastics mold flow simulation results and visualizes Fill, Pack, and Warp stage data.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+<div class="inner">
+<a class="me" href="index.html">Shamar Lindo</a>
+<a class="link" href="index.html#about">About</a>
+<a class="link" href="projects.html">Projects</a>
+<a class="link" href="mold-flow-analyzer.html" aria-current="page">Mold Flow Analyzer</a>
+<a class="link" href="index.html#research">Research</a>
+<a class="link" href="index.html#contact">Contact</a>
+</div>
+</nav>
+
+<main>
+
+<header class="page">
+<h1>Mold Flow Simulation Analyzer</h1>
+<p>A Python tool that reads real SOLIDWORKS Plastics mold flow simulation results and visualizes Fill, Pack, and Warp stage data.</p>
+</header>
+
+<article class="detail" id="mold-flow-analyzer">
+<p class="meta">Python &middot; pandas, Matplotlib &middot; Dec 2026</p>
+
+<p>A follow-up to the <a href="projects.html#injection-molded-part-redesign">Injection-Molded Part Redesign</a> project. That project's SOLIDWORKS Plastics study produced real Fill, Pack, and Warp stage results for the redesigned housing. Rather than reading those numbers off the solver report by hand, I built a Python tool that loads the raw CSV export, charts the key process and quality metrics, and checks the critical results against material and process engineering limits.</p>
+
+<div class="shot shot-row">
+<figure class="shot" style="margin:0">
+<img src="assets/mold-flow-warp-deformation.png" alt="Bar chart of warp deformation by axis (X, Y, Z, Total)">
+<figcaption>Warp deformation by axis.</figcaption>
+</figure>
+<figure class="shot" style="margin:0">
+<img src="assets/mold-flow-fill-vs-pack.png" alt="Side-by-side bar charts comparing max shear stress and max bulk temperature between the Fill and Pack stages">
+<figcaption>Max shear stress and bulk temperature: Fill vs Pack.</figcaption>
+</figure>
+</div>
+<div class="shot shot-row">
+<figure class="shot" style="margin:0">
+<img src="assets/mold-flow-part-mass.png" alt="Bar chart comparing part mass at fill end versus final part mass">
+<figcaption>Part mass: fill end vs final.</figcaption>
+</figure>
+<figure class="shot" style="margin:0">
+<img src="assets/mold-flow-clamping-force.png" alt="Bar chart of clamping force by axis (X, Y, Z)">
+<figcaption>Clamping force by axis.</figcaption>
+</figure>
+</div>
+
+<h4>What it does</h4>
+<ul>
+<li>Loads the simulation's raw Fill, Pack, and Warp stage results from a CSV export rather than re-typed numbers, so the charts and checks trace back to the actual solver output.</li>
+<li>Charts warp deformation by axis, shear stress and bulk temperature across the Fill and Pack stages, part mass growth from fill end to final, and clamping force by axis.</li>
+<li>Checks injection pressure, max shear stress, and max shear rate against the material and process engineering limits from the same study, and prints a pass/fail summary report.</li>
+</ul>
+
+<h4>Code</h4>
+<p><a href="https://github.com/shamardlindo1/mold-flow-analyzer" target="_blank" rel="noopener">github.com/shamardlindo1/mold-flow-analyzer</a></p>
+</article>
+
+<p style="margin-top:36px"><a class="inline-link" href="projects.html">&larr; Back to projects</a></p>
+
+</main>
+
+<footer>
+<span>&copy; <span class="yr">2026</span> Shamar Lindo</span>
+<span class="spacer"><a href="index.html">Home</a></span>
+<a href="mailto:shamardlindo@gmail.com">Email</a>
+<a href="https://github.com/shamardlindo1">GitHub</a>
+<a href="https://webpages.charlotte.edu/ajohn503/Finalproject.html" target="_blank" rel="noopener">Course project site</a>
+</footer>
+
+<script>
+document.querySelectorAll('.yr').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+document.querySelectorAll('.shot img').forEach(function (img) {
+img.addEventListener('error', function () {
+var d = document.createElement('div');
+d.className = 'ph';
+d.textContent = 'Image coming soon';
+img.replaceWith(d);
+});
+});
+</script>
+
+</body>
+</html>
